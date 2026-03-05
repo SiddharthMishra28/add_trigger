@@ -1,0 +1,8 @@
+{
+  "inputDate": "2026-03-05",
+  "datasetPath": "incoming/data/file.json",
+  "runMetadata": {
+    "initiator": "gitlab-ci",
+    "ciPipelineId": 1234
+  }
+}

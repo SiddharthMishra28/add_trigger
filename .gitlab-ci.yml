@@ -1,0 +1,24 @@
+stages:
+  - build
+  - test
+  - run
+
+build:
+  stage: build
+  script:
+    - mvn -B -DskipTests package
+  artifacts:
+    paths:
+      - target/adf-runner-uber.jar
+
+test:
+  stage: test
+  script:
+    - mvn -B test
+
+run-job:
+  stage: run
+  script:
+    - java -jar target/adf-runner-uber.jar --adf.pipelineName="$ADF_PIPELINE_NAME" --adf.pipelineParametersFile="./pipelines/params.json"
+  tags:
+    - docker

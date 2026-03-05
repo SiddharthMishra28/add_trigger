@@ -1,0 +1,30 @@
+azure:
+  tenantId: ${AZURE_TENANT_ID:}
+  clientId: ${AZURE_CLIENT_ID:}
+  clientSecret: ${AZURE_CLIENT_SECRET:}
+  subscriptionId: ${AZURE_SUBSCRIPTION_ID:}
+  resourceGroup: ${AZURE_RESOURCE_GROUP:}
+  dataFactoryName: ${ADF_FACTORY_NAME:}
+  storageAccount: ${AZURE_STORAGE_ACCOUNT:}
+  useManagedIdentity: ${AZURE_USE_MANAGED_IDENTITY:false}
+adf:
+  pipelineName: ${ADF_PIPELINE_NAME:sample-pipeline}
+  pipelineParametersFile: ${PIPELINE_PARAMETERS_FILE:pipelines/params.json}
+  apiVersion: 2018-06-01
+polling:
+  initialIntervalMs: 5000
+  maxIntervalMs: 300000
+  timeoutMs: 3600000
+adls:
+  container: ${ADLS_CONTAINER:sample}
+  srcPathPrefix: logs/input
+  tgtPathPrefix: reports/output
+  localMode: ${LOCAL_MODE:true}
+  localTargetDir: ${LOCAL_TARGET_DIR:target/local-adls}
+  sourceFileName: ${ADLS_SOURCE_FILE:input.json}
+  targetFileName: ${ADLS_TARGET_FILE:report.html}
+report:
+  templatePath: templates/report.ftl
+logging:
+  level: INFO
+  format: text

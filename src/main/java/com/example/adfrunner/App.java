@@ -17,8 +17,8 @@ import com.example.adfrunner.polling.Poller;
 import com.example.adfrunner.report.HtmlCopier;
 import com.example.adfrunner.report.ReportGenerator;
 import com.example.adfrunner.util.PathBuilder;
+import com.example.adfrunner.util.PipelineParametersLoader;
 import com.example.adfrunner.util.TimerUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayInputStream;
 import java.net.http.HttpClient;
@@ -50,7 +50,7 @@ public class App {
       Poller poller = new Poller(adfClient, cfg.polling);
 
       Map<String, Object> parameters =
-          mapper.readValue(Path.of(cfg.adf.pipelineParametersFile).toFile(), new TypeReference<Map<String, Object>>() {});
+          PipelineParametersLoader.load(Path.of(cfg.adf.pipelineParametersFile), mapper);
 
       String runId = adfClient.createPipelineRun(cfg.adf.pipelineName, parameters);
       MDC.put("runId", runId);

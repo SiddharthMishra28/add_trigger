@@ -19,6 +19,24 @@ Executable jar:
 java -jar target/adf-runner-1.0.0-uber.jar --adf.pipelineName=myPipeline --adf.pipelineParametersFile=pipelines/params.json
 ```
 
+## Pipeline parameters file (`pipelines/params.json`)
+Yes — this is the input file used to ingest JSON parameters for ADF pipeline `createRun`.
+
+Accepted JSON shapes:
+- Flat map (recommended):
+```json
+{"inputDate":"2026-03-05","datasetPath":"incoming/data/file.json"}
+```
+- Wrapped map (also accepted):
+```json
+{"parameters":{"inputDate":"2026-03-05","datasetPath":"incoming/data/file.json"}}
+```
+
+The runner normalizes both forms and sends ADF the required payload shape:
+```json
+{"parameters":{...}}
+```
+
 ## Configuration priority
 1. `application.yml`
 2. Environment variables
